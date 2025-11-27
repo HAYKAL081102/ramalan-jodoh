@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ramalan Jodoh dan Zodiak</title>
+    <link rel="stylesheet" href="jodoh.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Ramalan Jodoh dan Zodiak</h1>
+      <p>
+        Masukkan nama dan tanggal lahir Anda untuk mendapatkan ramalan jodoh dan
+        zodiak!
+      </p>
+      <input type="text" id="name" placeholder="Nama Anda" />
+      <input type="date" id="birthdate" />
+      <button onclick="getCombinedFortune()">Ramalkan Sekarang</button>
+      <div id="result"></div>
+    </div>
+
+    <script>
+      const fortunes = [
+        "Jodoh Anda adalah seseorang yang penuh kejutan, tunggu momen yang tepat!",
+        "Cinta sejati akan datang dari arah yang tak terduga. Bersabarlah!",
+        "Anda akan bertemu jodoh di tempat yang ramai, seperti kafe atau acara sosial.",
+        "Jodoh Anda adalah teman lama yang sudah lama Anda kenal. Buka mata Anda!",
+        "Cinta akan datang setelah Anda fokus pada diri sendiri terlebih dahulu.",
+        "Ramalan menunjukkan bahwa jodoh Anda adalah orang yang suka petualangan.",
+        "Tunggu sebentar lagi, jodoh Anda sedang dalam perjalanan menuju Anda.",
+        "Anda dan jodoh akan memiliki koneksi yang kuat melalui hobi bersama.",
+        "Jodoh Anda adalah seseorang yang bijak dan penyayang. Cari di lingkungan kerja.",
+        "Cinta akan berkembang dari persahabatan yang sudah lama terjalin.",
+      ];
+
+      const zodiacFortunes = {
+        Aries:
+          "Sebagai Aries, Anda penuh energi dan ambisi. Jodoh Anda akan mendukung petualangan Anda!",
+        Taurus:
+          "Taurus yang stabil, jodoh Anda adalah orang yang setia dan penyayang. Nikmati momen romantis.",
+        Gemini:
+          "Gemini yang cerdas, jodoh Anda akan membawa keceriaan dan diskusi menarik ke hidup Anda.",
+        Cancer:
+          "Cancer yang emosional, jodoh Anda adalah pelindung yang akan membuat Anda merasa aman.",
+        Leo: "Leo yang percaya diri, jodoh Anda akan mengagumi karisma Anda dan bersama-sama bersinar.",
+        Virgo:
+          "Virgo yang teliti, jodoh Anda adalah orang yang praktis dan akan membantu Anda dalam detail kehidupan.",
+        Libra:
+          "Libra yang seimbang, jodoh Anda akan membawa harmoni dan keadilan ke hubungan Anda.",
+        Scorpio:
+          "Scorpio yang intens, jodoh Anda adalah misterius dan akan membawa kedalaman emosi.",
+        Sagittarius:
+          "Sagittarius yang bebas, jodoh Anda akan ikut serta dalam petualangan hidup Anda.",
+        Capricorn:
+          "Capricorn yang ambisius, jodoh Anda adalah orang yang bertanggung jawab dan mendukung karier Anda.",
+        Aquarius:
+          "Aquarius yang inovatif, jodoh Anda akan membawa ide-ide segar dan persahabatan yang kuat.",
+        Pisces:
+          "Pisces yang imajinatif, jodoh Anda adalah romantis dan akan memahami dunia fantasi Anda.",
+      };
+
+      function getZodiac(birthdate) {
+        const date = new Date(birthdate);
+        const month = date.getMonth() + 1; // Bulan dimulai dari 0
+        const day = date.getDate();
+
+        if ((month === 3 && day >= 21) || (month === 4 && day <= 19))
+          return "Aries";
+        if ((month === 4 && day >= 20) || (month === 5 && day <= 20))
+          return "Taurus";
+        if ((month === 5 && day >= 21) || (month === 6 && day <= 20))
+          return "Gemini";
+        if ((month === 6 && day >= 21) || (month === 7 && day <= 22))
+          return "Cancer";
+        if ((month === 7 && day >= 23) || (month === 8 && day <= 22))
+          return "Leo";
+        if ((month === 8 && day >= 23) || (month === 9 && day <= 22))
+          return "Virgo";
+        if ((month === 9 && day >= 23) || (month === 10 && day <= 22))
+          return "Libra";
+        if ((month === 10 && day >= 23) || (month === 11 && day <= 21))
+          return "Scorpio";
+        if ((month === 11 && day >= 22) || (month === 12 && day <= 21))
+          return "Sagittarius";
+        if ((month === 12 && day >= 22) || (month === 1 && day <= 19))
+          return "Capricorn";
+        if ((month === 1 && day >= 20) || (month === 2 && day <= 18))
+          return "Aquarius";
+        if ((month === 2 && day >= 19) || (month === 3 && day <= 20))
+          return "Pisces";
+        return null;
+      }
+
+      function getCombinedFortune() {
+        const name = document.getElementById("name").value.trim();
+        const birthdate = document.getElementById("birthdate").value;
+
+        if (!name || !birthdate) {
+          document.getElementById("result").innerHTML =
+            "Silakan masukkan nama dan tanggal lahir Anda terlebih dahulu!";
+          return;
+        }
+
+        // Hitung zodiak
+        const zodiac = getZodiac(birthdate);
+        if (!zodiac) {
+          document.getElementById("result").innerHTML =
+            "Tanggal lahir tidak valid!";
+          return;
+        }
+        const zodiacFortune = zodiacFortunes[zodiac];
+
+        // Dapatkan ramalan jodoh acak
+        const randomIndex = Math.floor(Math.random() * fortunes.length);
+        const jodohFortune = fortunes[randomIndex];
+
+        // Tampilkan hasil
+        document.getElementById("result").innerHTML = `
+                <strong>Ramalan Zodiak untuk ${name}:</strong><br>
+                Zodiak Anda: ${zodiac}<br>
+                ${zodiacFortune}<br><br>
+                <strong>Ramalan Jodoh:</strong><br>
+                ${jodohFortune}
+            `;
+      }
+    </script>
+  </body>
+</html>
